@@ -203,7 +203,7 @@ Compared with the Zybook 4.7 equations, this adds:
 | `test/tb_forwarding_unit.vhd` | 24 directed cases (each path, EX/MEM priority, x0, RegWr = 0, load in EX/MEM, jal link, every ForwardM condition, register numbers that differ only in bit 4), plus 2000 random cases checking ForwardA, ForwardB and ForwardM against a reference model |
 | `test/tb_hazard_detection.vhd` | 29 cases: load-use on rs1/rs2, I-type immediate that looks like a register, load/store address vs. store data, branch, jalr, jal/lui/auipc/wfi, x0, non-load in EX, register numbers that differ only in bit 4, and the control-hazard flushes from part (c) |
 
-Both units are gate-level structural (`src/Hazard/`, built from `cmp_eq_n`, `andg`, `org`, `invg`). Dataflow versions with the same entity names and ports are in `dataflow/`. That folder is outside `src` so the toolflow doesn't compile two entities with the same name. Both versions pass both testbenches.
+The processor uses the **dataflow** versions of both units, in `src/Hazard/`. Gate-level structural versions with the same entity names and ports are in `Structural/`, built from `cmp_eq_n`, `andg`, `org` and `invg`. That folder is outside `src`, so the toolflow doesn't compile two entities with the same name. To switch to the gate-level units, copy the two files from `Structural/` over the ones in `src/Hazard/`. `cmp_eq_n.vhd` stays in `src/Hazard/` for them; the dataflow units don't use it. Both versions pass both testbenches.
 
 ### How the units are wired in `RISCV_Processor.vhd`
 
@@ -239,4 +239,4 @@ Two programs from `proj/riscv` can't be compared, and the reason isn't the pipel
 - `fibonacci` uses `ecall` to print. The control unit treats the SYSTEM opcode as halt, so it stops at the first `ecall`.
 - `Proj_sort_template` has an empty `sort` routine. `jal sort` jumps past the end of the program into empty memory.
 
-The same results come out with the dataflow units swapped in.
+The results are identical with either version of the units (dataflow in `src/Hazard/`, or the gate-level versions from `Structural/`).

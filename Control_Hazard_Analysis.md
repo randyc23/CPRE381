@@ -116,7 +116,7 @@ PC_next     = jumpreg_EX            ? (aluresult & ~1)
             :                         PC + 4             (Fetch_Ctrl_IF, unchanged)
 ```
 
-These are implemented in `src/Hazard/hazard_detection.vhd` (gate-level structural; a dataflow copy is in `dataflow/`), which takes `i_pcsrc_EX`, `i_jump_EX` and `i_jumpreg_EX`. In `RISCV_Processor.vhd`, `G_HAZARD` drives `s_IF_ID_flush`, `s_ID_EX_flush` and `s_ctrl_taken` along with the load-use stalls.
+These are implemented in `src/Hazard/hazard_detection.vhd` (dataflow; a gate-level structural copy is in `Structural/`), which takes `i_pcsrc_EX`, `i_jump_EX` and `i_jumpreg_EX`. In `RISCV_Processor.vhd`, `G_HAZARD` drives `s_IF_ID_flush`, `s_ID_EX_flush` and `s_ctrl_taken` along with the load-use stalls.
 
 ### Testing
 
